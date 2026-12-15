@@ -709,7 +709,7 @@ FLASHMEM static uint32_t websocket_msg_parse (ws_sessiondata_t *session, uint8_t
                     if((session->collect_payload = frame_done = plen >= session->header.payload_len))
                         session->payload = payload;
                     else
-                        session->collect_payload = session->header.payload_len > 0 && (session->payload = malloc(session->header.payload_len + is_binary ? 0 : 1)) != NULL;
+                        session->collect_payload = session->header.payload_len > 0 && (session->payload = malloc(session->header.payload_len + (is_binary ? 0 : 1))) != NULL;
                         //TODO: handle malloc failure?
                 }
 
